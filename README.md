@@ -27,8 +27,8 @@ deep 30–60 slide deck worked through as a problem (problem statement, issue tr
 ## Setup
 
 The skill renders with the [`hire-your-mck`](https://pypi.org/project/hire-your-mck/) Python package, run through
-[`uv`](https://docs.astral.sh/uv/): `uvx hire-your-mck` downloads it on first use. Without `uv`, run
-`pip install hire-your-mck` (Python 3.9 or later). Nothing else to configure.
+[`uv`](https://docs.astral.sh/uv/): `uvx hire-your-mck@1.5.0` downloads it on first use. Without `uv`, run
+`pip install hire-your-mck==1.5.0` (Python 3.9 or later). Nothing else to configure.
 
 Source code, examples and the rules behind the slides:
 [github.com/brianlee0113/hire-your-mck](https://github.com/brianlee0113/hire-your-mck).

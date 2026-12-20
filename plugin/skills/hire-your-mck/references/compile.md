@@ -73,6 +73,9 @@ silently. A correction is the only kind of change to the analysis you may make, 
   `data-table`, `comparison-table`, `line-trend` (several scenarios as series), `multi-chart-panel`,
   `text-columns`. A sensitivity grid or a multi-scenario cash chart stays a grid or a multi-series chart; never
   turn it into a single-number KPI tile or a one-line calculation.
+- Calculations (B-13): chart a comparison instead of number cards only with numbers the source gives. Replace a source's
+  table of formulas with an `estimate-model` only when the source gives the drivers' low and high; never invent a range.
+  Otherwise keep the table and let the warning stand.
 - Density (A-12) is a guide here, not a target. Never drop a unit to fit it: split the slide at a logical break or
   turn prose into a table or chart. The same holds for `hire-your-mck render`'s shrink warning (body text below 12 pt): tighten
   the wording, split the slide, or move detail to a backup, but keep every unit. Never add filler to reach it (B-06).

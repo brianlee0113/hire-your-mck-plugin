@@ -17,12 +17,12 @@ You never invent a number. A number without a source becomes a placeholder ("?" 
 Everything runs through one file, the **storyline spec** (JSON). You write the spec, check it, and render it:
 
 ```
-uvx hire-your-mck check spec.json           # QA; exit 1 on any fail
-uvx --with pymupdf hire-your-mck verify spec.json --write # re-open every web source, look for each excerpt (needs network)
-uvx hire-your-mck render spec.json --out <output dir> [--theme navy]
+uvx hire-your-mck@1.5.0 check spec.json           # QA; exit 1 on any fail
+uvx --with pymupdf hire-your-mck@1.5.0 verify spec.json --write # re-open every web source, look for each excerpt (needs network)
+uvx hire-your-mck@1.5.0 render spec.json --out <output dir> [--theme navy]
 ```
 
-`uvx` fetches the `hire-your-mck` package from PyPI on first run (`--with pymupdf` lets `verify` read PDF sources). Without `uv`: `pip install hire-your-mck pymupdf`, then drop the `uvx`.
+`uvx` fetches the `hire-your-mck` package from PyPI on first run (`--with pymupdf` lets `verify` read PDF sources). Without `uv`: `pip install hire-your-mck==1.5.0 pymupdf`, then drop the `uvx`.
 
 ## Read before you write the spec
 
@@ -86,7 +86,7 @@ Show the executive summary with, under each bullet, the planned slide titles and
    - Check the definition matches the label: currency, period, geography, population.
    - Use the latest edition; a source 4+ years old needs a reason it still holds.
 3. Numbers you calculate (shares, gaps, CAGR, multiples) are `derived`: list `derived_from`, `formula` and a machine-readable `calc` (it becomes a live Excel formula).
-   Projections, sizings and uplifts are **estimates**: add `"estimate": true` and every assumption in `assumptions`, and show the basis on the slide: a `basis` strip, an `equation` body, or a row `basis` (B-08). If the estimate needs its own explanation, give it its own `calculation-bridge` slide (B-03) that shows the drivers: 3 or more inputs, never one operation (A ÷ B = C) or only + and − (B-13). Keep one such slide in the storyline, for the estimate the decision rests on; other estimates go on their chart with a `basis` strip, or to the appendix. An estimate on 3 or more inputs also gets an `estimate-model` backup: each driver's low and high (`range` on its data point) and how far it moves the result (B-13).
+   Projections, sizings and uplifts are **estimates**: add `"estimate": true` and every assumption in `assumptions`, and show the basis on the slide: a `basis_line` (one small line under the chart, the default), a row `basis`, a `basis` strip of number cards only where the title's number is built on that slide (at most a fifth of the slides), or an `equation` body (B-08). Choose the slide by what the title says about the number: if it compares the result with a limit, a test, capacity or another number, chart that comparison (bars side by side, or the result across its key input with a `benchmark` line) and put the calculation in a `basis_line` or strip. Only when the build itself is the message does the estimate get its own `calculation-bridge` slide (B-03) that shows the drivers: 3 or more inputs, never one operation (A ÷ B = C) or only + and − (B-13). Keep one such slide in the storyline, for the estimate the decision rests on; other estimates go on their chart with a `basis_line`, or to the appendix. An estimate on 3 or more inputs also gets an `estimate-model` backup: the low and high the evidence gives each driver (`range` on its data point; never made up to fill the column) and how far it moves the result, with the limit it must respect as `result.threshold` (B-13). Never list formulas in a table: the source workbook holds them.
 4. Reuse one data point on every slide that shows the same number (its `slide_id` is the first slide).
 5. A number written in any text (bullets, captions, unit lines, `so_what`) needs a data point too, including plan thresholds ("accounts above $2M") and sample sizes ("n = 1,200"). `hire-your-mck check` warns on any that lack one.
 6. If you cannot find a number and cannot calculate it from sourced inputs, do not guess it. Use `{"placeholder": true, "label": "<what data is needed>"}` and add a `data_requirements` entry with where to look.
